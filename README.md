@@ -81,6 +81,18 @@ Starts the compiled JavaScript application from the `dist` directory. This is ho
 
 Moderates the provided text content.
 
+*   **Example Usage (cURL)**:
+    ```bash
+    curl -X POST http://localhost:3000/moderate \
+    -H "Content-Type: application/json" \
+    -d '{"text": "This is a clean message."}'
+    ```
+    ```bash
+    curl -X POST http://localhost:3000/moderate \
+    -H "Content-Type: application/json" \
+    -d '{"text": "This message contains badword1."}'
+    ```
+
 *   **Request Body**:
     ```json
     {
@@ -97,8 +109,8 @@ Moderates the provided text content.
     *   `403 Forbidden`: If the content contains prohibited words.
         ```json
         {
-          "message": "Content contains prohibited words.",
-          "prohibitedWords": ["badword1", "badword2"]
+          "message": "Content contains prohibited elements.",
+          "prohibitedElements": ["badword1", "Phone Number: \"123-456-7890\""]
         }
         ```
     *   `400 Bad Request`: If `text` is missing from the request body.
@@ -107,6 +119,7 @@ Moderates the provided text content.
           "message": "Text content is required for moderation."
         }
         ```
+
 
 ### `GET /health`
 
