@@ -13,6 +13,8 @@ const logger = createLogger({
     new transports.Console(),
     new transports.File({ filename: 'error.log', level: 'error' }),
     new transports.File({ filename: 'combined.log' }),
+    // Add a new transport for debugging purposes, e.g., to a separate file
+    // new transports.File({ filename: 'debug.log', level: 'debug' }),
   ],
 });
 
